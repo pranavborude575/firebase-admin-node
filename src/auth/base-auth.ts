@@ -465,6 +465,10 @@ export abstract class BaseAuth {
    * deleted, and are therefore counted in the
    * `DeleteUsersResult.successCount` value.
    *
+   * Batch deletion does not invoke Cloud Functions for Firebase `onDelete()`
+   * handlers. To invoke those handlers for each deleted user, use
+   * {@link BaseAuth.deleteUser} individually instead.
+   *
    * Only a maximum of 1000 identifiers may be supplied. If more than 1000
    * identifiers are supplied, this method throws a FirebaseAuthError.
    *
